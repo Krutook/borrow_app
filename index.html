@@ -24,6 +24,12 @@
       padding: 0;
     }
 
+    /* [จุดที่แก้ไข 1] ป้องกันการเลื่อนซ้ายขวาในทุกขนาดหน้าจอ */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans Thai", sans-serif;
       background-color: var(--bg);
@@ -33,6 +39,7 @@
     }
 
     .container {
+      width: 100%;
       max-width: 960px;
       margin: 0 auto;
     }
@@ -61,10 +68,12 @@
       color: var(--muted);
     }
 
+    /* [จุดที่แก้ไข 2] กำหนดความสูงขั้นต่ำ 44px ให้ปุ่มทุกปุ่มรองรับการสัมผัสบน iPad */
     .btn-refresh {
       background-color: var(--primary);
       color: #ffffff;
       border: none;
+      min-height: 44px;
       padding: 10px 16px;
       border-radius: 8px;
       font-size: 0.9rem;
@@ -72,6 +81,7 @@
       cursor: pointer;
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
       transition: background-color 0.15s ease;
     }
@@ -85,7 +95,7 @@
       cursor: not-allowed;
     }
 
-    /* [จุดที่เพิ่ม 1] สไตล์แถบแท็บ และฟอร์มค้นหาในแท็บที่สอง */
+    /* สไตล์แถบแท็บ และฟอร์มค้นหาในแท็บที่สอง */
     .tab-bar {
       display: flex;
       gap: 8px;
@@ -96,12 +106,16 @@
       background: var(--card);
       color: var(--muted);
       border: 1px solid var(--border);
+      min-height: 44px;
       padding: 10px 18px;
       border-radius: 10px;
       font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
       font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .tab-btn.active {
@@ -139,6 +153,7 @@
     .search-group input,
     .search-group select {
       width: 100%;
+      min-height: 44px;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -172,21 +187,19 @@
       background: #e2e8f0;
       color: var(--text);
       border: none;
-      padding: 8px 14px;
+      min-height: 44px;
+      padding: 10px 16px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
-    @media (max-width: 640px) {
-      .search-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    /* [จุดที่เพิ่ม 1] สไตล์สำหรับฟอร์มบันทึกการยืม */
+    /* สไตล์สำหรับฟอร์มบันทึกการยืม */
     .form-card {
       background: var(--card);
       padding: 16px 20px;
@@ -210,7 +223,8 @@
     }
 
     .form-group {
-      flex: 1 1 240px;
+      flex: 1 1 220px;
+      min-width: 0;
       display: flex;
       flex-direction: column;
     }
@@ -224,6 +238,7 @@
 
     .form-group input {
       width: 100%;
+      min-height: 44px;
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
@@ -264,6 +279,7 @@
       background-color: #16a34a;
       color: #ffffff;
       border: none;
+      min-height: 44px;
       padding: 10px 20px;
       border-radius: 8px;
       font-size: 0.95rem;
@@ -271,6 +287,9 @@
       cursor: pointer;
       transition: background-color 0.15s ease;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-save:hover {
@@ -282,17 +301,20 @@
       cursor: not-allowed;
     }
 
-    /* [จุดที่เพิ่ม 1.1] สไตล์ปุ่มยกเลิกแก้ไข และปุ่มจัดการในแต่ละแถว */
     .btn-cancel {
       background-color: #64748b;
       color: #ffffff;
       border: none;
-      padding: 10px 14px;
+      min-height: 44px;
+      padding: 10px 16px;
       border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-cancel:hover {
@@ -307,13 +329,17 @@
 
     .btn-row {
       border: none;
-      border-radius: 6px;
-      padding: 6px 8px;
-      font-size: 0.78rem;
+      border-radius: 8px;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       font-family: inherit;
       line-height: 1.2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-row:disabled {
@@ -346,16 +372,6 @@
 
     .btn-delete:hover {
       background-color: #fecaca;
-    }
-
-    @media (max-width: 640px) {
-      .form-action {
-        padding-top: 0;
-        width: 100%;
-      }
-      .btn-save {
-        width: 100%;
-      }
     }
 
     /* แผงแสดง Error บนหน้าจอ */
@@ -394,7 +410,7 @@
       white-space: pre-wrap;
     }
 
-    /* กล่องตารางที่รองรับหน้าจอ iPad ไม่ให้ล้นจอ */
+    /* กล่องตารางที่รองรับหน้าจอ iPad แนวตั้งและแนวนอนไม่ให้ล้นจอ */
     .table-card {
       background: var(--card);
       border-radius: 12px;
@@ -405,14 +421,13 @@
 
     .table-responsive {
       width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+      overflow-x: hidden;
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      table-layout: fixed; /* คุมความกว้างคอลัมน์ไม่ให้ดันจนล้น iPad */
+      table-layout: fixed;
     }
 
     thead {
@@ -422,8 +437,8 @@
 
     th {
       text-align: left;
-      padding: 12px 14px;
-      font-size: 0.82rem;
+      padding: 12px 10px;
+      font-size: 0.8rem;
       font-weight: 700;
       text-transform: uppercase;
       color: var(--muted);
@@ -431,7 +446,7 @@
     }
 
     td {
-      padding: 12px 14px;
+      padding: 12px 10px;
       border-bottom: 1px solid var(--border);
       font-size: 0.92rem;
       vertical-align: middle;
@@ -448,13 +463,13 @@
       background-color: #f8fafc;
     }
 
-    /* [จุดที่เพิ่ม 1.2] ปรับสัดส่วนคอลัมน์รวม 100% เพื่อรองรับคอลัมน์จัดการบนหน้าจอ iPad */
-    .col-id { width: 8%; }
-    .col-item { width: 22%; }
-    .col-borrower { width: 18%; }
-    .col-status { width: 14%; }
-    .col-date { width: 18%; }
-    .col-actions { width: 20%; }
+    /* สัดส่วนคอลัมน์รวม 100% พอดีกับ iPad แนวตั้ง (768px) และแนวนอน (1024px+) */
+    .col-id { width: 7%; }
+    .col-item { width: 21%; }
+    .col-borrower { width: 17%; }
+    .col-status { width: 13%; }
+    .col-date { width: 16%; }
+    .col-actions { width: 26%; }
 
     .badge {
       display: inline-block;
@@ -487,18 +502,149 @@
       font-size: 0.95rem;
     }
 
-    /* ปรับระยะขอบเล็กน้อยสำหรับหน้าจอขนาดเล็กกว่า iPad */
-    @media (max-width: 640px) {
-      th, td {
-        padding: 10px 8px;
-        font-size: 0.84rem;
+    /* [จุดที่แก้ไข 3] เมื่อหน้าจอแคบกว่า 700px (เช่น iPad Split View หรือมือถือ) เปลี่ยนตารางเป็นการ์ด 1 แถวต่อ 1 ใบ */
+    @media (max-width: 699px) {
+      body {
+        padding: 12px;
       }
-      .col-id { width: 10%; }
-      .col-item { width: 21%; }
-      .col-borrower { width: 17%; }
-      .col-status { width: 15%; }
-      .col-date { width: 17%; }
-      .col-actions { width: 20%; }
+
+      header {
+        padding: 14px 16px;
+      }
+
+      .btn-refresh {
+        width: 100%;
+      }
+
+      .tab-bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .tab-btn {
+        width: 100%;
+        padding: 10px 8px;
+        font-size: 0.88rem;
+      }
+
+      .search-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-clear-search {
+        width: 100%;
+      }
+
+      .form-action {
+        padding-top: 0;
+        width: 100%;
+        flex-wrap: wrap;
+      }
+
+      .btn-save,
+      .btn-cancel {
+        flex: 1 1 120px;
+        width: 100%;
+      }
+
+      .table-card {
+        background: transparent;
+        box-shadow: none;
+        border-radius: 0;
+      }
+
+      table, thead, tbody, tr, td {
+        display: block;
+        width: 100%;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      tbody tr {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      tbody tr:hover {
+        background-color: var(--card);
+      }
+
+      td {
+        padding: 0;
+        border-bottom: none;
+        width: 100% !important;
+      }
+
+      /* ซ่อน ID และ วันที่ ในโหมดการ์ด แสดงเฉพาะ ของที่ยืม ผู้ยืม สถานะ และปุ่มจัดการใต้การ์ด */
+      td.col-id,
+      td.col-date {
+        display: none;
+      }
+
+      td.col-item {
+        font-size: 1.05rem;
+        color: var(--text);
+        order: 1;
+      }
+
+      td.col-borrower {
+        font-size: 0.92rem;
+        color: var(--muted);
+        order: 2;
+      }
+
+      td.col-borrower::before {
+        content: "ผู้ยืม: ";
+        font-weight: 600;
+        color: var(--text);
+      }
+
+      td.col-status {
+        order: 3;
+        padding-top: 2px;
+      }
+
+      td.col-actions {
+        order: 4;
+        margin-top: 6px;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
+
+      td.col-actions .action-buttons {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+        width: 100%;
+      }
+
+      td.col-actions .btn-row {
+        width: 100%;
+        min-height: 44px;
+        font-size: 0.9rem;
+        padding: 10px 6px;
+      }
+
+      td.state-message {
+        background: var(--card);
+        border-radius: 12px;
+        padding: 28px 16px;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -514,7 +660,7 @@
       </button>
     </header>
 
-    <!-- [จุดที่เพิ่ม 2.3] แถบเมนู 2 แท็บ: บันทึก/แก้ไข และ ค้นหา -->
+    <!-- แถบเมนู 2 แท็บ: บันทึก/แก้ไข และ ค้นหา -->
     <div class="tab-bar" role="tablist">
       <button type="button" class="tab-btn active" id="tabFormBtn" role="tab" aria-selected="true" onclick="switchTab('form')">
         ➕ บันทึก / แก้ไข
@@ -526,9 +672,7 @@
 
     <!-- แท็บที่ 1: ฟอร์มบันทึกการยืมใหม่ / แก้ไข -->
     <div id="tabFormPanel" class="tab-panel active" role="tabpanel">
-      <!-- [จุดที่เพิ่ม 2] ฟอร์มเพิ่มรายการยืมใหม่ -->
       <div class="form-card">
-        <!-- [จุดที่เพิ่ม 2.1] เพิ่ม id="formTitle" และปุ่มยกเลิกแก้ไข -->
         <div class="form-title" id="formTitle">➕ บันทึกการยืมใหม่</div>
         <form id="borrowForm" class="form-grid" novalidate>
           <div class="form-group">
@@ -549,7 +693,7 @@
       </div>
     </div>
 
-    <!-- [จุดที่เพิ่ม 2.4] แท็บที่ 2: ฟอร์มค้นหารายการจากฐานข้อมูล -->
+    <!-- แท็บที่ 2: ฟอร์มค้นหารายการจากฐานข้อมูล -->
     <div id="tabSearchPanel" class="tab-panel" role="tabpanel">
       <div class="form-card">
         <div class="form-title">🔍 ค้นหารายการยืม-คืน</div>
@@ -595,7 +739,7 @@
       <div id="errorDetail" class="error-detail"></div>
     </div>
 
-    <!-- ตารางแสดงผล -->
+    <!-- ตารางแสดงผล / การ์ดบนหน้าจอแคบกว่า 700px -->
     <div class="table-card">
       <div class="table-responsive">
         <table>
@@ -606,7 +750,6 @@
               <th class="col-borrower">ผู้ยืม (Borrower)</th>
               <th class="col-status">สถานะ (Status)</th>
               <th class="col-date">วันที่สร้าง (Created At)</th>
-              <!-- [จุดที่เพิ่ม 2.2] หัวคอลัมน์ปุ่มจัดการในแต่ละแถว -->
               <th class="col-actions">จัดการ</th>
             </tr>
           </thead>
@@ -632,7 +775,6 @@
     const errorMessage = document.getElementById("errorMessage");
     const errorDetail = document.getElementById("errorDetail");
 
-    // [จุดที่เพิ่ม 3] ตัวแปรและฟังก์ชันจัดการฟอร์มเพิ่มรายการยืม
     const borrowForm = document.getElementById("borrowForm");
     const formTitle = document.getElementById("formTitle");
     const itemInput = document.getElementById("itemInput");
@@ -642,7 +784,6 @@
     const saveBtn = document.getElementById("saveBtn");
     const cancelEditBtn = document.getElementById("cancelEditBtn");
 
-    // [จุดที่เพิ่ม 3.2] ตัวแปรสำหรับแท็บและช่องค้นหา (debounce 0.3s)
     const tabFormBtn = document.getElementById("tabFormBtn");
     const tabSearchBtn = document.getElementById("tabSearchBtn");
     const tabFormPanel = document.getElementById("tabFormPanel");
@@ -694,7 +835,6 @@
       });
     });
 
-    // [จุดที่เพิ่ม 3.1] เก็บข้อมูลแถวที่โหลดมาและ id รายการที่กำลังแก้ไข
     let currentRows = [];
     let editingId = null;
 
@@ -720,7 +860,7 @@
       editingId = target.id;
       formTitle.textContent = `✏️ แก้ไขรายการ #${target.id}`;
       saveBtn.textContent = "บันทึกการแก้ไข";
-      cancelEditBtn.style.display = "inline-block";
+      cancelEditBtn.style.display = "inline-flex";
       itemInput.value = target.item || "";
       borrowerInput.value = target.borrower || "";
       itemInput.classList.remove("input-error");
@@ -907,7 +1047,6 @@
           return;
         }
 
-        // ล้างค่าในฟอร์มและโหลดรายการในตารางใหม่
         resetEditMode();
         await fetchBorrowData();
 
@@ -936,7 +1075,6 @@
       errorDetail.textContent = "";
     }
 
-    // ป้องกัน XSS เมื่อนำข้อความจากฐานข้อมูลมาแสดง
     function escapeHTML(str) {
       if (str === null || str === undefined) return "-";
       return String(str)
@@ -974,7 +1112,6 @@
       return `<span class="badge ${badgeClass}">${escapeHTML(raw || "ไม่ระบุ")}</span>`;
     }
 
-    // [จุดที่เพิ่ม 3.3] สร้าง query string สำหรับกรองข้อมูลฝั่ง Supabase เมื่ออยู่แท็บค้นหา
     function buildBorrowEndpoint() {
       const params = ["select=id,item,borrower,status,created_at", "order=created_at.desc"];
 
@@ -1096,7 +1233,6 @@
       }
     }
 
-    // โหลดข้อมูลทันทีเมื่อเปิดหน้าเว็บ
     document.addEventListener("DOMContentLoaded", fetchBorrowData);
   </script>
 </body>
