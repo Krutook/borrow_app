@@ -85,6 +85,110 @@
       cursor: not-allowed;
     }
 
+    /* [จุดที่เพิ่ม 1] สไตล์สำหรับฟอร์มบันทึกการยืม */
+    .form-card {
+      background: var(--card);
+      padding: 16px 20px;
+      border-radius: 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      margin-bottom: 16px;
+    }
+
+    .form-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .form-group {
+      flex: 1 1 240px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .form-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .form-group input.input-error {
+      border-color: #dc2626;
+      background-color: var(--danger-bg);
+    }
+
+    .field-error {
+      color: #dc2626;
+      font-size: 0.8rem;
+      margin-top: 4px;
+      min-height: 1.2em;
+      display: none;
+    }
+
+    .field-error.show {
+      display: block;
+    }
+
+    .form-action {
+      padding-top: 23px;
+    }
+
+    .btn-save {
+      background-color: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-save:hover {
+      background-color: #15803d;
+    }
+
+    .btn-save:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    @media (max-width: 640px) {
+      .form-action {
+        padding-top: 0;
+        width: 100%;
+      }
+      .btn-save {
+        width: 100%;
+      }
+    }
+
     /* แผงแสดง Error บนหน้าจอ */
     .error-panel {
       display: none;
@@ -239,6 +343,26 @@
       </button>
     </header>
 
+    <!-- [จุดที่เพิ่ม 2] ฟอร์มเพิ่มรายการยืมใหม่ -->
+    <div class="form-card">
+      <div class="form-title">➕ บันทึกการยืมใหม่</div>
+      <form id="borrowForm" class="form-grid" novalidate>
+        <div class="form-group">
+          <label for="itemInput">ของที่ยืม (item)</label>
+          <input type="text" id="itemInput" placeholder="ระบุชื่ออุปกรณ์หรือสิ่งของ..." />
+          <div id="itemError" class="field-error">กรุณากรอกของที่ยืม</div>
+        </div>
+        <div class="form-group">
+          <label for="borrowerInput">ผู้ยืม (borrower)</label>
+          <input type="text" id="borrowerInput" placeholder="ระบุชื่อผู้ยืม..." />
+          <div id="borrowerError" class="field-error">กรุณากรอกชื่อผู้ยืม</div>
+        </div>
+        <div class="form-action">
+          <button type="submit" class="btn-save" id="saveBtn">บันทึก</button>
+        </div>
+      </form>
+    </div>
+
     <!-- แผงแสดงข้อผิดพลาดบนหน้าจอ -->
     <div id="errorPanel" class="error-panel" role="alert">
       <div class="error-title">
@@ -282,6 +406,111 @@
     const errorPanel = document.getElementById("errorPanel");
     const errorMessage = document.getElementById("errorMessage");
     const errorDetail = document.getElementById("errorDetail");
+
+    // [จุดที่เพิ่ม 3] ตัวแปรและฟังก์ชันจัดการฟอร์มเพิ่มรายการยืม
+    const borrowForm = document.getElementById("borrowForm");
+    const itemInput = document.getElementById("itemInput");
+    const borrowerInput = document.getElementById("borrowerInput");
+    const itemError = document.getElementById("itemError");
+    const borrowerError = document.getElementById("borrowerError");
+    const saveBtn = document.getElementById("saveBtn");
+
+    function validateInputs() {
+      let isValid = true;
+      const itemVal = itemInput.value.trim();
+      const borrowerVal = borrowerInput.value.trim();
+
+      if (!itemVal) {
+        itemInput.classList.add("input-error");
+        itemError.classList.add("show");
+        isValid = false;
+      } else {
+        itemInput.classList.remove("input-error");
+        itemError.classList.remove("show");
+      }
+
+      if (!borrowerVal) {
+        borrowerInput.classList.add("input-error");
+        borrowerError.classList.add("show");
+        isValid = false;
+      } else {
+        borrowerInput.classList.remove("input-error");
+        borrowerError.classList.remove("show");
+      }
+
+      return isValid;
+    }
+
+    itemInput.addEventListener("input", () => {
+      if (itemInput.value.trim()) {
+        itemInput.classList.remove("input-error");
+        itemError.classList.remove("show");
+      }
+    });
+
+    borrowerInput.addEventListener("input", () => {
+      if (borrowerInput.value.trim()) {
+        borrowerInput.classList.remove("input-error");
+        borrowerError.classList.remove("show");
+      }
+    });
+
+    borrowForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!validateInputs()) return;
+
+      hideError();
+      saveBtn.disabled = true;
+      saveBtn.textContent = "กำลังบันทึก...";
+
+      const payload = {
+        item: itemInput.value.trim(),
+        borrower: borrowerInput.value.trim(),
+        status: "ยืมอยู่"
+      };
+
+      try {
+        const response = await fetch(`${SUPABASE_REST_URL}${TABLE_NAME}`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_API_KEY,
+            "Authorization": `Bearer ${SUPABASE_API_KEY}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const responseText = await response.text();
+        let data = null;
+        try {
+          data = responseText ? JSON.parse(responseText) : null;
+        } catch (_) {
+          data = responseText;
+        }
+
+        if (!response.ok) {
+          showError(
+            `บันทึกข้อมูลไม่สำเร็จ: HTTP ${response.status} (${response.statusText || "Error"})`,
+            data
+          );
+          return;
+        }
+
+        // ล้างค่าในฟอร์มและโหลดรายการในตารางใหม่
+        borrowForm.reset();
+        await fetchBorrowData();
+
+      } catch (err) {
+        showError(
+          "ไม่สามารถเชื่อมต่อเพื่อบันทึกข้อมูลได้",
+          err.stack || err.message || err
+        );
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "บันทึก";
+      }
+    });
 
     function showError(summary, details) {
       errorMessage.textContent = summary;
