@@ -155,6 +155,8 @@
 
     .form-action {
       padding-top: 23px;
+      display: flex;
+      gap: 8px;
     }
 
     .btn-save {
@@ -177,6 +179,72 @@
     .btn-save:disabled {
       opacity: 0.6;
       cursor: not-allowed;
+    }
+
+    /* [จุดที่เพิ่ม 1.1] สไตล์ปุ่มยกเลิกแก้ไข และปุ่มจัดการในแต่ละแถว */
+    .btn-cancel {
+      background-color: #64748b;
+      color: #ffffff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-cancel:hover {
+      background-color: #475569;
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .btn-row {
+      border: none;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      line-height: 1.2;
+    }
+
+    .btn-row:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-edit {
+      background-color: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .btn-edit:hover {
+      background-color: #bae6fd;
+    }
+
+    .btn-return {
+      background-color: #dcfce7;
+      color: #15803d;
+    }
+
+    .btn-return:hover {
+      background-color: #bbf7d0;
+    }
+
+    .btn-delete {
+      background-color: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .btn-delete:hover {
+      background-color: #fecaca;
     }
 
     @media (max-width: 640px) {
@@ -279,12 +347,13 @@
       background-color: #f8fafc;
     }
 
-    /* สัดส่วนคอลัมน์รวม 100% พอดีกับหน้าจอ iPad (ทั้งแนวตั้ง 768px และแนวนอน 1024px) */
-    .col-id { width: 10%; }
-    .col-item { width: 28%; }
-    .col-borrower { width: 24%; }
-    .col-status { width: 16%; }
-    .col-date { width: 22%; }
+    /* [จุดที่เพิ่ม 1.2] ปรับสัดส่วนคอลัมน์รวม 100% เพื่อรองรับคอลัมน์จัดการบนหน้าจอ iPad */
+    .col-id { width: 8%; }
+    .col-item { width: 22%; }
+    .col-borrower { width: 18%; }
+    .col-status { width: 14%; }
+    .col-date { width: 18%; }
+    .col-actions { width: 20%; }
 
     .badge {
       display: inline-block;
@@ -323,11 +392,12 @@
         padding: 10px 8px;
         font-size: 0.84rem;
       }
-      .col-id { width: 12%; }
-      .col-item { width: 26%; }
-      .col-borrower { width: 22%; }
-      .col-status { width: 18%; }
-      .col-date { width: 22%; }
+      .col-id { width: 10%; }
+      .col-item { width: 21%; }
+      .col-borrower { width: 17%; }
+      .col-status { width: 15%; }
+      .col-date { width: 17%; }
+      .col-actions { width: 20%; }
     }
   </style>
 </head>
@@ -345,7 +415,8 @@
 
     <!-- [จุดที่เพิ่ม 2] ฟอร์มเพิ่มรายการยืมใหม่ -->
     <div class="form-card">
-      <div class="form-title">➕ บันทึกการยืมใหม่</div>
+      <!-- [จุดที่เพิ่ม 2.1] เพิ่ม id="formTitle" และปุ่มยกเลิกแก้ไข -->
+      <div class="form-title" id="formTitle">➕ บันทึกการยืมใหม่</div>
       <form id="borrowForm" class="form-grid" novalidate>
         <div class="form-group">
           <label for="itemInput">ของที่ยืม (item)</label>
@@ -359,6 +430,7 @@
         </div>
         <div class="form-action">
           <button type="submit" class="btn-save" id="saveBtn">บันทึก</button>
+          <button type="button" class="btn-cancel" id="cancelEditBtn" style="display: none;">ยกเลิก</button>
         </div>
       </form>
     </div>
@@ -383,11 +455,13 @@
               <th class="col-borrower">ผู้ยืม (Borrower)</th>
               <th class="col-status">สถานะ (Status)</th>
               <th class="col-date">วันที่สร้าง (Created At)</th>
+              <!-- [จุดที่เพิ่ม 2.2] หัวคอลัมน์ปุ่มจัดการในแต่ละแถว -->
+              <th class="col-actions">จัดการ</th>
             </tr>
           </thead>
           <tbody id="tableBody">
             <tr>
-              <td colspan="5" class="state-message">กำลังโหลดข้อมูล...</td>
+              <td colspan="6" class="state-message">กำลังโหลดข้อมูล...</td>
             </tr>
           </tbody>
         </table>
@@ -409,11 +483,131 @@
 
     // [จุดที่เพิ่ม 3] ตัวแปรและฟังก์ชันจัดการฟอร์มเพิ่มรายการยืม
     const borrowForm = document.getElementById("borrowForm");
+    const formTitle = document.getElementById("formTitle");
     const itemInput = document.getElementById("itemInput");
     const borrowerInput = document.getElementById("borrowerInput");
     const itemError = document.getElementById("itemError");
     const borrowerError = document.getElementById("borrowerError");
     const saveBtn = document.getElementById("saveBtn");
+    const cancelEditBtn = document.getElementById("cancelEditBtn");
+
+    // [จุดที่เพิ่ม 3.1] เก็บข้อมูลแถวที่โหลดมาและ id รายการที่กำลังแก้ไข
+    let currentRows = [];
+    let editingId = null;
+
+    function resetEditMode() {
+      editingId = null;
+      formTitle.textContent = "➕ บันทึกการยืมใหม่";
+      saveBtn.textContent = "บันทึก";
+      cancelEditBtn.style.display = "none";
+      borrowForm.reset();
+      itemInput.classList.remove("input-error");
+      borrowerInput.classList.remove("input-error");
+      itemError.classList.remove("show");
+      borrowerError.classList.remove("show");
+    }
+
+    function startEditRow(id) {
+      const target = currentRows.find((r) => String(r.id) === String(id));
+      if (!target) return;
+
+      editingId = target.id;
+      formTitle.textContent = `✏️ แก้ไขรายการ #${target.id}`;
+      saveBtn.textContent = "บันทึกการแก้ไข";
+      cancelEditBtn.style.display = "inline-block";
+      itemInput.value = target.item || "";
+      borrowerInput.value = target.borrower || "";
+      itemInput.classList.remove("input-error");
+      borrowerInput.classList.remove("input-error");
+      itemError.classList.remove("show");
+      borrowerError.classList.remove("show");
+      itemInput.focus();
+      borrowForm.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
+    cancelEditBtn.addEventListener("click", resetEditMode);
+
+    async function markAsReturned(id) {
+      hideError();
+      try {
+        const response = await fetch(`${SUPABASE_REST_URL}${TABLE_NAME}?id=eq.${encodeURIComponent(id)}`, {
+          method: "PATCH",
+          headers: {
+            "apikey": SUPABASE_API_KEY,
+            "Authorization": `Bearer ${SUPABASE_API_KEY}`,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify({ status: "คืนแล้ว" })
+        });
+
+        const responseText = await response.text();
+        let data = null;
+        try {
+          data = responseText ? JSON.parse(responseText) : null;
+        } catch (_) {
+          data = responseText;
+        }
+
+        if (!response.ok) {
+          showError(
+            `เปลี่ยนสถานะไม่สำเร็จ: HTTP ${response.status} (${response.statusText || "Error"})`,
+            data
+          );
+          return;
+        }
+
+        await fetchBorrowData();
+      } catch (err) {
+        showError(
+          "ไม่สามารถเชื่อมต่อเพื่อเปลี่ยนสถานะได้",
+          err.stack || err.message || err
+        );
+      }
+    }
+
+    async function deleteBorrowRow(id, itemName) {
+      const confirmed = window.confirm(`ยืนยันการลบรายการ "${itemName || id}" (ID: ${id}) หรือไม่?`);
+      if (!confirmed) return;
+
+      hideError();
+      try {
+        const response = await fetch(`${SUPABASE_REST_URL}${TABLE_NAME}?id=eq.${encodeURIComponent(id)}`, {
+          method: "DELETE",
+          headers: {
+            "apikey": SUPABASE_API_KEY,
+            "Authorization": `Bearer ${SUPABASE_API_KEY}`,
+            "Prefer": "return=representation"
+          }
+        });
+
+        const responseText = await response.text();
+        let data = null;
+        try {
+          data = responseText ? JSON.parse(responseText) : null;
+        } catch (_) {
+          data = responseText;
+        }
+
+        if (!response.ok) {
+          showError(
+            `ลบข้อมูลไม่สำเร็จ: HTTP ${response.status} (${response.statusText || "Error"})`,
+            data
+          );
+          return;
+        }
+
+        if (editingId !== null && String(editingId) === String(id)) {
+          resetEditMode();
+        }
+        await fetchBorrowData();
+      } catch (err) {
+        showError(
+          "ไม่สามารถเชื่อมต่อเพื่อลบข้อมูลได้",
+          err.stack || err.message || err
+        );
+      }
+    }
 
     function validateInputs() {
       let isValid = true;
@@ -463,15 +657,25 @@
       saveBtn.disabled = true;
       saveBtn.textContent = "กำลังบันทึก...";
 
-      const payload = {
-        item: itemInput.value.trim(),
-        borrower: borrowerInput.value.trim(),
-        status: "ยืมอยู่"
-      };
+      const isEditing = editingId !== null;
+      const endpoint = isEditing
+        ? `${SUPABASE_REST_URL}${TABLE_NAME}?id=eq.${encodeURIComponent(editingId)}`
+        : `${SUPABASE_REST_URL}${TABLE_NAME}`;
+
+      const payload = isEditing
+        ? {
+            item: itemInput.value.trim(),
+            borrower: borrowerInput.value.trim()
+          }
+        : {
+            item: itemInput.value.trim(),
+            borrower: borrowerInput.value.trim(),
+            status: "ยืมอยู่"
+          };
 
       try {
-        const response = await fetch(`${SUPABASE_REST_URL}${TABLE_NAME}`, {
-          method: "POST",
+        const response = await fetch(endpoint, {
+          method: isEditing ? "PATCH" : "POST",
           headers: {
             "apikey": SUPABASE_API_KEY,
             "Authorization": `Bearer ${SUPABASE_API_KEY}`,
@@ -498,7 +702,7 @@
         }
 
         // ล้างค่าในฟอร์มและโหลดรายการในตารางใหม่
-        borrowForm.reset();
+        resetEditMode();
         await fetchBorrowData();
 
       } catch (err) {
@@ -508,7 +712,7 @@
         );
       } finally {
         saveBtn.disabled = false;
-        saveBtn.textContent = "บันทึก";
+        saveBtn.textContent = editingId !== null ? "บันทึกการแก้ไข" : "บันทึก";
       }
     });
 
@@ -568,7 +772,7 @@
       hideError();
       refreshBtn.disabled = true;
       recordCount.textContent = "กำลังโหลดข้อมูล...";
-      tableBody.innerHTML = `<tr><td colspan="5" class="state-message">กำลังดึงข้อมูลจากตาราง ${TABLE_NAME}...</td></tr>`;
+      tableBody.innerHTML = `<tr><td colspan="6" class="state-message">กำลังดึงข้อมูลจากตาราง ${TABLE_NAME}...</td></tr>`;
 
       const endpoint = `${SUPABASE_REST_URL}${TABLE_NAME}?select=id,item,borrower,status,created_at&order=created_at.desc`;
 
@@ -598,26 +802,38 @@
             data
           );
           recordCount.textContent = "โหลดข้อมูลไม่สำเร็จ";
-          tableBody.innerHTML = `<tr><td colspan="5" class="state-message">ไม่สามารถแสดงข้อมูลได้ โปรดตรวจสอบแผงแจ้งเตือนด้านบน</td></tr>`;
+          tableBody.innerHTML = `<tr><td colspan="6" class="state-message">ไม่สามารถแสดงข้อมูลได้ โปรดตรวจสอบแผงแจ้งเตือนด้านบน</td></tr>`;
           return;
         }
 
         if (!Array.isArray(data) || data.length === 0) {
+          currentRows = [];
           recordCount.textContent = "พบทั้งหมด 0 รายการ";
-          tableBody.innerHTML = `<tr><td colspan="5" class="state-message">ไม่มีข้อมูลในตาราง borrow (หรือติดสิทธิ์ RLS Policy ใน Supabase)</td></tr>`;
+          tableBody.innerHTML = `<tr><td colspan="6" class="state-message">ไม่มีข้อมูลในตาราง borrow (หรือติดสิทธิ์ RLS Policy ใน Supabase)</td></tr>`;
           return;
         }
 
+        currentRows = data;
         recordCount.textContent = `พบทั้งหมด ${data.length} รายการ`;
-        tableBody.innerHTML = data.map(row => `
+        tableBody.innerHTML = data.map(row => {
+          const isReturned = String(row.status || "").trim() === "คืนแล้ว";
+          return `
           <tr>
             <td class="col-id">${escapeHTML(row.id)}</td>
             <td class="col-item"><strong>${escapeHTML(row.item)}</strong></td>
             <td class="col-borrower">${escapeHTML(row.borrower)}</td>
             <td class="col-status">${renderStatusBadge(row.status)}</td>
             <td class="col-date">${formatDateTime(row.created_at)}</td>
+            <td class="col-actions">
+              <div class="action-buttons">
+                <button type="button" class="btn-row btn-edit" onclick="startEditRow('${escapeHTML(row.id)}')">แก้ไข</button>
+                <button type="button" class="btn-row btn-return" ${isReturned ? "disabled" : ""} onclick="markAsReturned('${escapeHTML(row.id)}')">คืนแล้ว</button>
+                <button type="button" class="btn-row btn-delete" onclick="deleteBorrowRow('${escapeHTML(row.id)}', '${escapeHTML(row.item)}')">ลบ</button>
+              </div>
+            </td>
           </tr>
-        `).join("");
+        `;
+        }).join("");
 
       } catch (err) {
         showError(
@@ -625,7 +841,7 @@
           err.stack || err.message || err
         );
         recordCount.textContent = "เกิดข้อผิดพลาดในการเชื่อมต่อ";
-        tableBody.innerHTML = `<tr><td colspan="5" class="state-message">เกิดข้อผิดพลาดในการโหลดข้อมูล</td></tr>`;
+        tableBody.innerHTML = `<tr><td colspan="6" class="state-message">เกิดข้อผิดพลาดในการโหลดข้อมูล</td></tr>`;
       } finally {
         refreshBtn.disabled = false;
       }
